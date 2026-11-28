@@ -16,10 +16,11 @@ public:
         ListNode* curr = head;
         while(curr && curr->next) {
             ListNode* next = curr->next;
+            
             curr->next = next->next;
-
             prev->next = next;
             next->next = curr;
+
             prev = curr;
             curr = curr->next;
         }
