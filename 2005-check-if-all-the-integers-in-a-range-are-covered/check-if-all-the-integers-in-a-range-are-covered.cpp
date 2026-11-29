@@ -1,18 +1,23 @@
 class Solution {
 public:
     bool isCovered(vector<vector<int>>& ranges, int left, int right) {
-        unordered_set<int> st;
-        int n = ranges.size();
-        for(int i = 0; i < n; i++) {
-            for(int j = ranges[i][0]; j <= ranges[i][1]; j++) {
-                st.insert(j);
-            }
+        vector<int> diff(52, 0);
+
+        for(auto &r : ranges) {
+            diff[r[0]]++;
+            diff[r[1] + 1]--;
         }
-        for(int i = left; i <= right; i++) {
-            if(st.find(i) == st.end()) {
+
+        int cover = 0;
+
+        for(int i = 0; i <= right; i++) {
+            cover += diff[i];
+
+            if(i >= left && cover <= 0) {
                 return false;
             }
         }
+
         return true;
     }
 };
