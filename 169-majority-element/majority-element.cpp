@@ -7,13 +7,13 @@ public:
         for(int i = 1; i < n; i++) {
             if(nums[i] != maxi) {
                 count--;
-                if(count == 0) {
-                    maxi = nums[i];
-                    count = 1;
-                }
             }
             else {
                 count++;
+            }
+            if(count == 0) {
+                maxi = nums[i];
+                count = 1;
             }
         }
         return maxi;
