@@ -1,15 +1,22 @@
 class Solution {
 public:
-    vector<int> corpFlightBookings(vector<vector<int>>& bookings, int n) {
-        int m = bookings.size();
-        vector<int> ans(n, 0);
-        for(int i = 0; i < m; i++) {
-            int start = bookings[i][0];
-            int end = bookings[i][1];
-            int seat = bookings[i][2];
-            for(int j = start - 1; j < end; j++) {
-                ans[j] += seat;
-            }
+    vector<int> corpFlightBookings(vector<vector<int>>& b, int n) {
+        vector<int> res(n+2,0);
+
+        for(auto &p : b){
+            int l = p[0];
+            int r = p[1];
+            int v = p[2];
+
+            res[l] += v;
+            res[r+1] -= v;
+        }
+        vector<int> ans(n,0);
+        int x = 0;
+
+        for(int i = 1; i <= n; i++){
+            x += res[i];
+            ans[i-1] = x;
         }
         return ans;
     }
