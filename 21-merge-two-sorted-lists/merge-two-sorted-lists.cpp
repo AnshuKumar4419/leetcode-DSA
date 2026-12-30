@@ -11,43 +11,23 @@
 class Solution {
 public:
     ListNode* mergeTwoLists(ListNode* list1, ListNode* list2) {
-        if (list1 == NULL) return list2;
-        if (list2 == NULL) return list1;
-        
+        ListNode* dummy = new ListNode(0);
+        ListNode* prev = dummy;
         ListNode* temp1 = list1;
         ListNode* temp2 = list2;
-        ListNode* head = nullptr;
-        ListNode* prev = nullptr;
-
-        if(temp1->val <= temp2->val) {
-            head = temp1;
-            prev = temp1;
-            temp1 = temp1->next;
-        } 
-        else {
-            head = temp2;
-            prev = temp2;
-            temp2 = temp2->next;
-        }
-
-        while(temp1 != NULL && temp2 != NULL) {
-            if(temp1->val <= temp2->val) {
+        while(temp1 && temp2) {
+            if(temp1->val < temp2->val) {
                 prev->next = temp1;
                 temp1 = temp1->next;
-            } 
+            }
             else {
                 prev->next = temp2;
                 temp2 = temp2->next;
             }
             prev = prev->next;
         }
-        if(temp1 != NULL) {
-            prev->next = temp1;
-        }
-        else {
-            prev->next = temp2;
-        }
-
-        return head;
+        if(temp1) prev->next = temp1;
+        if(temp2) prev->next = temp2;
+        return dummy->next;
     }
 };
