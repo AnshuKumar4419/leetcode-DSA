@@ -1,18 +1,28 @@
 class Solution {
 public:
     bool isHappy(int n) {
-        unordered_set<int> st;
-        while (n != 1 && st.find(n) == st.end()) {
-            st.insert(n);
-            int m = n;
-            int sum = 0;
-            while (m > 0) {
-                int digit = m % 10;
-                sum += (digit * digit);
-                m = m / 10;
-            }
-            n = sum;
+        int slow = getNextNumber(n);
+        int fast = getNextNumber(getNextNumber(n));
+
+        while (slow != fast) {
+            if (fast == 1) return true;
+            slow = getNextNumber(slow);
+            fast = getNextNumber(getNextNumber(fast));
         }
-        return n == 1;
+
+        return slow == 1;
+    }
+
+private:
+    int getNextNumber(int n) {
+        int output = 0;
+        
+        while (n > 0) {
+            int digit = n % 10;
+            output += digit * digit;
+            n = n / 10;
+        }
+        
+        return output;
     }
 };
