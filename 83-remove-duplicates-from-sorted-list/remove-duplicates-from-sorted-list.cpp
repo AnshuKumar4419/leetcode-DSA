@@ -14,9 +14,7 @@ public:
         ListNode* curr = head;
         while (curr != nullptr && curr->next != nullptr) {
             if (curr->val == curr->next->val) {
-                ListNode* dup = curr->next;
-                curr->next = dup->next;
-                delete dup;
+                curr->next = curr->next->next;
             } else {
                 curr = curr->next;
             }
