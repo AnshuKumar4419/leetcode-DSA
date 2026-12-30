@@ -9,24 +9,22 @@
  * };
  */
 class Solution {
-
-    public:
+public:
     ListNode* deleteDuplicates(ListNode* head) {
-
-        ListNode* curr = head;
-        ListNode* prev = new ListNode(-1000);
-
-        while(curr != NULL){
-
-            if(curr->val==prev->val){
-                prev->next = curr->next;
-                curr = curr->next;
-
-            }else{
-                prev = curr;
-                curr = curr->next;
+        ListNode* dummy = new ListNode(0, head);
+        ListNode* prev = dummy;
+        ListNode* temp = head;
+        prev->next = temp;
+        prev = prev->next;
+        if(temp != NULL) temp = temp->next;
+        while(temp != NULL) {
+            if(temp->val != prev->val) {
+                prev->next = temp;
+                prev = prev->next;
             }
+            temp = temp->next;
         }
-        return head;
+        if(prev != NULL) prev->next = NULL;
+        return dummy->next;
     }
 };
